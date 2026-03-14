@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Idul Fitri 2026</title>
+    <style>
+        :root {
+            --gold: #d4ac0d;
+            --emerald: #145a32;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, var(--emerald) 0%, #000 100%);
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Bintang Background */
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle 3s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* Card Login */
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 172, 13, 0.3);
+            width: 350px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .password-container { position: relative; margin-bottom: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--gold);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover { background: #f1c40f; letter-spacing: 1px; }
+
+        /* Settings Gear */
+        .settings-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Modal Settings */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            text-align: center;
+            width: 280px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starField"></div>
+
+    <div class="login-card">
+        <span class="settings-icon" onclick="toggleModal()">⚙️</span>
+        <h2 style="color: var(--gold); margin-bottom: 5px;">Selamat Datang</h2>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 25px;">Masukkan Kata Sandi [GANTI PASSWORD NYA AJAH HEHE]</p>
+        
+        <div class="password-container">
+            <input type="password" id="passInput" placeholder="Ketik di sini...">
+            <span class="toggle-eye" onclick="togglePass()">👁️</span>
+        </div>
+        
+        <button class="btn-login" onclick="checkAuth()">MASUK</button>
+        <p id="alertMsg" style="margin-top: 15px; font-size: 0.8rem; font-weight: bold;"></p>
+    </div>
+
+    <div class="modal" id="modalSet">
+        <div class="modal-box">
+            <h4 style="color: var(--gold); margin-bottom: 15px;">Setting Password</h4>
+            <input type="text" id="newPass" placeholder="Password Baru" style="text-align: center; margin-bottom: 10px;">
+            <button class="btn-login" onclick="saveNewPass()">SIMPAN</button>
+            <button class="btn-login" style="margin-top: 8px; background: #333; color: white;" onclick="resetPass()">RESET</button>
+            <p onclick="toggleModal()" style="margin-top: 15px; cursor: pointer; color: #ff4d4d; font-size: 0.7rem;">BATAL</p>
+        </div>
+    </div>
+
+    <script>
+        let correctPass = "Minal Aidzin Walfaidzin";
+
+        // Login & Redirect
+        function checkAuth() {
+            const input = document.getElementById('passInput').value;
+            const msg = document.getElementById('alertMsg');
+
+            if (input === correctPass) {
+                msg.style.color = "#2ecc71";
+                msg.innerText = "Sandi Benar! Mengalihkan...";
+                
+                // PINDAH KE HALAMAN 1.HTML
+                setTimeout(() => {
+                    window.location.href = "1.html"; 
+                }, 1000);
+            } else {
+                msg.style.color = "#e74c3c";
+                msg.innerText = "Sandi Salah. Silakan coba lagi.";
+            }
+        }
+
+        // Show/Hide Password
+        function togglePass() {
+            const p = document.getElementById('passInput');
+            p.type = (p.type === "password") ? "text" : "password";
+        }
+
+        // Modal Logic
+        function toggleModal() {
+            const m = document.getElementById('modalSet');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function saveNewPass() {
+            const val = document.getElementById('newPass').value;
+            if(val.trim() !== "") {
+                correctPass = val;
+                alert("Password Berhasil Diubah!");
+                toggleModal();
+            }
+        }
+
+        function resetPass() {
+            correctPass = "Minal Aidzin Walfaidzin";
+            alert("Password Kembali ke Default.");
+            toggleModal();
+        }
+
+        // Background Stars
+        const starField = document.getElementById('starField');
+        for (let i = 0; i < 100; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.width = Math.random() * 2 + 'px';
+            s.style.height = s.style.width;
+            s.style.top = Math.random() * 100 + '%';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.animationDelay = Math.random() * 5 + 's';
+            starField.appendChild(s);
+        }
+    </script>
+</body>
+</html>
